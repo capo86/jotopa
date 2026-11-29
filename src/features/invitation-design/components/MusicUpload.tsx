@@ -34,7 +34,7 @@ export function MusicUpload({
   }
   return <div className="mt-5 rounded-xl border border-sand bg-canvas p-4">
     <p className="text-sm font-medium text-forest">Audio de la invitación</p>
-    <p className="mt-2 text-xs leading-6 text-muted">Cargá un MP3 o M4A de hasta 8 MB. Los invitados podrán escuchar o pausar la música. Guardá y publicá para actualizar la invitación.</p>
+    <p className="mt-2 text-xs leading-6 text-muted">Cargá un MP3 o M4A de hasta 8 MB. Los invitados podrán regular el volumen y pausar la música. Guardá y publicá para actualizar la invitación.</p>
     <label className="relative mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-forest bg-paper px-4 text-sm text-forest has-focus-visible:outline-2">
       {upload.isPending ? 'Cargando audio…' : assetId || hasLegacyMusic ? 'Cambiar audio' : 'Elegir archivo de audio'}
       <input type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4" disabled={upload.isPending}

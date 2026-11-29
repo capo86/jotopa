@@ -1,8 +1,9 @@
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useId,useRef,useState} from 'react'
 
 export function InvitationMusic({url}:{url:string}){
   const audio=useRef<HTMLAudioElement>(null)
-  const [playing,setPlaying]=useState(false),[failed,setFailed]=useState(false)
+  const panelId=useId()
+  const [playing,setPlaying]=useState(false),[failed,setFailed]=useState(false),[expanded,setExpanded]=useState(false),[volume,setVolume]=useState(25)
   useEffect(()=>{
     const music=audio.current
     if(!music)return
@@ -20,5 +21,9 @@ export function InvitationMusic({url}:{url:string}){
     setFailed(false)
     void music.play().catch(()=>setFailed(true))
   }
-  return <div className="iv-music"><audio ref={audio} src={url} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)} /><button type="button" onClick={toggle} aria-pressed={playing} aria-label={playing?'Pausar música de fondo':'Reproducir música de fondo'}><span aria-hidden="true">{playing?'❚❚':'♫'}</span></button>{failed?<p role="status">No pudimos reproducir la música.</p>:null}</div>
+  const changeVolume=(value:number)=>{setVolume(value);if(audio.current)audio.current.volume=value/100}
+  return <div className="iv-music"><audio ref={audio} src={url} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)} />
+    <button type="button" onClick={()=>setExpanded(value=>!value)} aria-expanded={expanded} aria-controls={panelId} aria-label={expanded?'Cerrar controles de música':'Abrir controles de música'}><span aria-hidden="true">♫</span></button>
+    {expanded?<div id={panelId} className="iv-music-panel" role="group" aria-label="Controles de música" onKeyDown={event=>{if(event.key==='Escape')setExpanded(false)}}><label htmlFor={`${panelId}-volume`}>Volumen <span>{volume}%</span></label><input id={`${panelId}-volume`} type="range" min="0" max="100" step="1" value={volume} onChange={event=>changeVolume(Number(event.target.value))} /><button type="button" onClick={toggle}>{playing?'Pausar':'Reproducir'}</button>{failed?<p role="status">No pudimos reproducir la música.</p>:null}</div>:null}
+  </div>
 }

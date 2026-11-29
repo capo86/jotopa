@@ -101,8 +101,13 @@
 .iv .iv-personal-entry:hover{background:var(--iv-ink);color:var(--iv-paper)}
 .iv .iv-personal-entry:focus-visible{outline:2px solid var(--iv-accent);outline-offset:4px}
 .iv-floating-controls .iv-music{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40}
-.iv-floating-controls .iv-music button{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border:1px solid var(--iv-ink);border-radius:50%;background:var(--iv-paper);color:var(--iv-ink);box-shadow:0 4px 18px #0002;cursor:pointer}
-.iv-floating-controls .iv-music button span{font-size:1rem}.iv-floating-controls .iv-music p{margin-top:6px;background:var(--iv-paper);padding:7px 10px;font-size:.7rem}
+.iv-floating-controls .iv-music>button{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border:1px solid var(--iv-ink);border-radius:50%;background:var(--iv-paper);color:var(--iv-ink);box-shadow:0 4px 18px #0002;cursor:pointer}
+.iv-floating-controls .iv-music>button span{font-size:1rem}
+.iv-floating-controls .iv-music-panel{position:absolute;right:0;bottom:58px;width:190px;padding:14px;border:1px solid var(--iv-ink);border-radius:16px;background:var(--iv-paper);box-shadow:0 8px 28px #0003}
+.iv-floating-controls .iv-music-panel label{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;font-weight:600}
+.iv-floating-controls .iv-music-panel input{display:block;width:100%;height:28px;margin:9px 0;accent-color:var(--iv-accent)}
+.iv-floating-controls .iv-music-panel button{min-height:36px;width:100%;border:1px solid var(--iv-ink);border-radius:999px;background:var(--iv-paper);color:var(--iv-ink);font-size:.72rem;cursor:pointer}
+.iv-floating-controls .iv-music-panel p{margin-top:8px;font-size:.68rem;line-height:1.4}
 .iv .iv-details{border-block:1px solid color-mix(in srgb,var(--iv-ink) 20%,transparent);max-width:1100px;margin:auto}
 .iv .iv-details h2{margin-top:20px}
 .iv .iv-rsvp{background:var(--iv-soft)}
