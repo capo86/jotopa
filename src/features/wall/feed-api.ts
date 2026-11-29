@@ -18,7 +18,9 @@ export async function syncWallFeed(access:WallAccess,previous:WallFeed|undefined
   for(let batch=0;batch<8;batch++){
     const response=access.kind==='guest'
       ?await wallAnonymous.rpc('sync_guest_wall',{p_token:access.token,p_after_revision:cursor,...(snapshot!==null?{p_snapshot_revision:snapshot}:{})}).abortSignal(signal)
-      :await wallAnonymous.rpc('projection_wall',{p_slug:access.slug,p_access:access.access,p_request:{action:'sync',after_revision:cursor,...(snapshot!==null?{snapshot_revision:snapshot}:{})} as Json}).abortSignal(signal)
+      :access.kind==='public'
+        ?await wallAnonymous.rpc('public_wall_screen',{p_slug:access.slug,p_request:{action:'sync',after_revision:cursor,...(snapshot!==null?{snapshot_revision:snapshot}:{})} as Json}).abortSignal(signal)
+        :await wallAnonymous.rpc('projection_wall',{p_slug:access.slug,p_access:access.access,p_request:{action:'sync',after_revision:cursor,...(snapshot!==null?{snapshot_revision:snapshot}:{})} as Json}).abortSignal(signal)
     if(response.error)throw new Error('wall_unavailable')
     const failed=failureSchema.safeParse(response.data)
     if(failed.success){
@@ -38,7 +40,7 @@ export async function signWallFeedMedia(access:WallAccess,postIds:string[]):Prom
   if(access.kind==='guest')return signGuestMedia(access.token,postIds)
   if(!wallAnonymous||!supabaseConfig)throw new Error('projection_unavailable')
   const base=supabaseConfig.url
-  const data=await requestWallMedia({action:'sign_projection',slug:access.slug,access:access.access,post_ids:postIds})
+  const data=await requestWallMedia(access.kind==='public'?{action:'sign_public_wall',slug:access.slug,post_ids:postIds}:{action:'sign_projection',slug:access.slug,access:access.access,post_ids:postIds})
   const parsed=z.object({media:z.array(z.object({id:z.uuid(),kind:z.enum(['photo','audio']),urls:z.array(z.string())}))}).parse(data)
   return Object.fromEntries(parsed.media.map(item=>[item.id,{kind:item.kind,urls:item.urls.map(path=>{if(!/^\/storage\/v1\/object\/sign\/wall-(media|audio)\//.test(path)||path.includes('#'))throw new Error('media_unavailable');return new URL(path,base).href})}]))
 }

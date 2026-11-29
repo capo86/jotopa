@@ -1196,6 +1196,10 @@ export type Database = {
         Returns: Json
       }
       public_invitation: { Args: { p_slug: string }; Returns: Json }
+      public_wall_screen: {
+        Args: { p_request?: Json; p_slug: string }
+        Returns: Json
+      }
       publish_invitation_design: {
         Args: { p_event_id: string; p_expected_revision: number }
         Returns: undefined

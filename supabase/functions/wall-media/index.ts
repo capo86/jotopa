@@ -40,12 +40,14 @@ Deno.serve(async request=>{
     if(contentType.startsWith('application/json')){
       if(total>4096)return reply({error:'invalid_request'},400)
       const body:unknown=JSON.parse(new TextDecoder().decode(bytes));if(!record(body))return reply({error:'invalid_request'},400)
-      if(body.action==='sign'||body.action==='sign_projection'){
+      if(body.action==='sign'||body.action==='sign_projection'||body.action==='sign_public_wall'){
         const projection=body.action==='sign_projection'
-        const valid=projection?Object.keys(body).sort().join(',')==='access,action,post_ids,slug'&&token(body.access)&&typeof body.slug==='string'&&body.slug.length<=80:Object.keys(body).sort().join(',')==='action,post_ids,token'&&token(body.token)
+        const publicWall=body.action==='sign_public_wall'
+        const valid=projection?Object.keys(body).sort().join(',')==='access,action,post_ids,slug'&&token(body.access)&&typeof body.slug==='string'&&body.slug.length<=80:publicWall?Object.keys(body).sort().join(',')==='action,post_ids,slug'&&typeof body.slug==='string'&&body.slug.length<=80:Object.keys(body).sort().join(',')==='action,post_ids,token'&&token(body.token)
         if(!valid||!Array.isArray(body.post_ids)||body.post_ids.length>25||!body.post_ids.every(uuid))return reply({error:'invalid_request'},400)
         const {data,error}=projection
           ?await sdk(publicKey).rpc('projection_wall',{p_slug:String(body.slug),p_access:String(body.access),p_request:{action:'manifest',post_ids:body.post_ids} as Json})
+          :publicWall?await sdk(publicKey).rpc('public_wall_screen',{p_slug:String(body.slug),p_request:{action:'manifest',post_ids:body.post_ids} as Json})
           :await sdk(publicKey).rpc('guest_wall',{p_token:String(body.token),p_request:{action:'manifest',post_ids:body.post_ids} as Json})
         if(error||!record(data)||data.ok!==true){
           if(record(data)&&data.code==='rate_limited'){

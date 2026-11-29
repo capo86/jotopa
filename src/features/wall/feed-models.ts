@@ -4,7 +4,7 @@ import type {WallPost} from './models'
 
 export const syncPageSchema=z.object({ok:z.literal(true),changes:z.array(z.object({revision:z.number().int().nonnegative(),id:z.uuid(),post:postSchema.nullable()})),next_revision:z.number().int().nonnegative(),snapshot_revision:z.number().int().nonnegative(),latest_revision:z.number().int().nonnegative(),has_more:z.boolean(),stream_topic:z.string().regex(/^wall-approved:[a-f0-9]{64}$/),server_time:z.string(),access_expires_at:z.string(),can_post:z.boolean(),enabled:z.boolean(),opens_at:z.string(),closes_at:z.string(),audio_max_seconds:z.number().int().min(15).max(120),event:z.object({title:z.string(),slug:z.string(),timezone:z.string(),starts_at:z.string()}).optional()})
 export type SyncPage=z.infer<typeof syncPageSchema>
-export type WallAccess={kind:'guest';token:string}|{kind:'projection';slug:string;access:string}
+export type WallAccess={kind:'guest';token:string}|{kind:'projection';slug:string;access:string}|{kind:'public';slug:string}
 export type WallFeed=Omit<SyncPage,'changes'|'has_more'>&{posts:WallPost[];cursor:number;snapshot:number|null;syncing:boolean;retry_at:number|null}
 
 export function mergeWallChanges(posts:WallPost[],changes:SyncPage['changes']):WallPost[]{

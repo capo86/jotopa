@@ -9,6 +9,7 @@ export const router = createBrowserRouter([
   { path: 'i/:token', lazy: () => import('../features/rsvp/pages/InvitationPage'), HydrateFallback: RouteLoadingPage, ErrorBoundary: RouteErrorPage },
   { path: 'e/:slug', lazy: () => import('../features/invitation-design/pages/PublicInvitationPage'), HydrateFallback: RouteLoadingPage, ErrorBoundary: RouteErrorPage },
   { path: 'e/:slug/pantalla', lazy: () => import('../features/wall/pages/ProjectionPage'), HydrateFallback: RouteLoadingPage, ErrorBoundary: RouteErrorPage },
+  { path: 'e/:slug/buenos-deseos', lazy: () => import('../features/wall/pages/PublicWallScreenPage'), HydrateFallback: RouteLoadingPage, ErrorBoundary: RouteErrorPage },
   { path: 'e/:slug/participar', lazy: () => import('../features/wall/pages/ParticipationPage'), HydrateFallback: RouteLoadingPage, ErrorBoundary: RouteErrorPage },
   {
     Component: AppLayout,
