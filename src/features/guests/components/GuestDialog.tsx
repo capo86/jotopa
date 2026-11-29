@@ -29,7 +29,6 @@ export function GuestDialog({ eventId, guest, onClose }: { eventId: string; gues
       <div className="grid gap-5 sm:grid-cols-2"><InputField label="Teléfono" type="tel" field={register('phone')} error={errors.phone?.message} hint="Sin prefijo internacional se usa +595." /><InputField label="Correo electrónico" type="email" field={register('email')} error={errors.email?.message} /></div>
       <div className="grid gap-5 sm:grid-cols-2"><InputField label="Documento (opcional)" field={register('document_id')} error={errors.document_id?.message} /><InputField label="Grupo (opcional)" field={register('group_label')} error={errors.group_label?.message} /></div>
       <InputField label="Cupo total" type="number" field={register('party_size', { valueAsNumber: true })} error={errors.party_size?.message} hint="Entre 1 y 21 personas, incluyendo al destinatario principal. El nombre visible no determina el cupo." />
-      <label className="flex items-start gap-3 text-sm leading-6"><input {...register('contact_consent')} type="checkbox" className="mt-1 size-4 shrink-0 accent-forest" />Tengo autorización para usar sus datos de contacto para este evento.</label>
       {save.isError ? <p role="alert" className="text-sm text-clay">{guestError(save.error)}</p> : null}
       <button type="submit" className="button-primary w-full" disabled={save.isPending}>{save.isPending ? 'Guardando…' : 'Guardar invitado'}</button>
     </form>

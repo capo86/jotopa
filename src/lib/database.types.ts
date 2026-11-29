@@ -1131,6 +1131,16 @@ export type Database = {
         Args: { p_bucket?: string; p_event_id: string; p_page?: number }
         Returns: Json
       }
+      list_invitation_recipients: {
+        Args: {
+          p_event_id: string
+          p_filter?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+        }
+        Returns: Json
+      }
       list_rsvp_followup_candidates: {
         Args: { p_event_id: string; p_page?: number }
         Returns: Json
@@ -1189,6 +1199,16 @@ export type Database = {
       publish_invitation_design: {
         Args: { p_event_id: string; p_expected_revision: number }
         Returns: undefined
+      }
+      record_manual_whatsapp: {
+        Args: {
+          p_event_id: string
+          p_guest_id: string
+          p_outcome: string
+          p_request_id: string
+          p_template_id?: string
+        }
+        Returns: Json
       }
       record_rsvp_followup: {
         Args: { p_event_id: string; p_guest_id: string; p_request_id: string }

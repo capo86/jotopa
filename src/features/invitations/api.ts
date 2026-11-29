@@ -1,6 +1,6 @@
 import {requireSupabase} from '../../lib/supabase'
-import {actionSchema,historySchema,messagePayloadSchema,queueSchema,templatesSchema,trackingSchema,templateSchema,deliveryReviewSchema,followupCandidatesSchema,followupPayloadSchema} from './models'
-import type {ManualAction} from './models'
+import {actionSchema,historySchema,messagePayloadSchema,queueSchema,recipientsSchema,templatesSchema,trackingSchema,templateSchema,deliveryReviewSchema,followupCandidatesSchema,followupPayloadSchema} from './models'
+import type {ManualAction,RecipientFilter} from './models'
 
 export async function fetchTemplates(eventId:string,signal:AbortSignal){
   const {data,error}=await requireSupabase().from('message_templates').select('id,event_id,name,body,location_label,channel,created_at,updated_at').eq('event_id',eventId).is('archived_at',null).order('created_at').abortSignal(signal)
@@ -18,6 +18,18 @@ export async function fetchQueue(eventId:string,bucket:string,page:number,signal
   const {data,error}=await requireSupabase().rpc('list_invitation_queue',{p_event_id:eventId,p_bucket:bucket,p_page:page}).abortSignal(signal)
   if(error) throw error
   return queueSchema.parse(data)
+}
+export async function fetchRecipients(eventId:string,search:string,filter:RecipientFilter,page:number,pageSize:number,signal?:AbortSignal){
+  let request=requireSupabase().rpc('list_invitation_recipients',{p_event_id:eventId,p_search:search,p_filter:filter,p_page:page,p_page_size:pageSize})
+  if(signal)request=request.abortSignal(signal)
+  const {data,error}=await request
+  if(error)throw error
+  return recipientsSchema.parse(data)
+}
+export async function recordWhatsapp(eventId:string,guestId:string,outcome:'opened'|'not_sent'|'sent',requestId:string,templateId?:string){
+  const {data,error}=await requireSupabase().rpc('record_manual_whatsapp',{p_event_id:eventId,p_guest_id:guestId,p_outcome:outcome,p_request_id:requestId,...(templateId?{p_template_id:templateId}:{})})
+  if(error)throw error
+  return data
 }
 export async function prepareMessage(eventId:string,guestId:string,templateId:string,signal:AbortSignal){
   const {data,error}=await requireSupabase().rpc('prepare_invitation_message',{p_event_id:eventId,p_guest_id:guestId,p_template_id:templateId}).abortSignal(signal)

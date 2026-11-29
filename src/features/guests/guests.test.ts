@@ -40,7 +40,7 @@ test('template formatting, validation and export roundtrip preserve literal text
   await book.xlsx.load(template.buffer)
   const sheet = book.getWorksheet('Invitados')!
   assert.deepEqual(EXCEL_HEADERS.map((_,index)=>sheet.getRow(1).getCell(index+1).value),EXCEL_HEADERS)
-  assert.equal(sheet.getCell('B2').numFmt,'@');assert.equal(sheet.getCell('F2').dataValidation.type,'whole');assert.equal(sheet.getCell('G2').dataValidation.type,'list')
+  assert.equal(sheet.getCell('B2').numFmt,'@');assert.equal(sheet.getCell('F2').dataValidation.type,'whole');assert.equal(sheet.getCell('G2').value,null)
   assert.equal(sheet.views[0]?.state,'frozen');assert.equal(sheet.getColumn(2).width,23)
   assert.ok(book.getWorksheet('Instrucciones')!.getCell('B9').text.length>20)
   await assert.rejects(readGuestWorkbook(template.buffer),/empty_workbook/)

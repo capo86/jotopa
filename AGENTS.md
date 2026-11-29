@@ -154,7 +154,7 @@ Todas las tablas con `id uuid`, `created_at`, y RLS activada.
 - `event_venues`, `event_lodging`, `event_gifts`, `tables`: como ficha de contenido del evento (ver Fase 4)
 
 **Invitados y convocatoria**
-- `guests`: `event_id, full_name, email, phone, document_id (opcional), group_label, table_id, invite_token, companions_allowed, companions_confirmed, rsvp_status (pending|yes|no|maybe), rsvp_at, dietary_notes, contact_consent, opted_out`
+- `guests`: `event_id, full_name, email, phone, document_id (opcional), group_label, table_id, invite_token, companions_allowed, companions_confirmed, rsvp_status (pending|yes|no|maybe), rsvp_at, dietary_notes, contact_consent (histórico, no requisito de envío), opted_out`
 - `invitations`: `guest_id, event_id, channel (whatsapp|email|link), status (draft|queued|sent|delivered|opened|responded|bounced|failed), sent_at, sent_marked_by (usuario que tocó el botón wa.me; null si fue automático), delivered_at (solo email), first_opened_at, last_opened_at, open_count, provider_message_id (solo email), error`
 - `invitation_events`: log inmutable por invitación: `type (sent|delivered|opened|clicked|rsvp|bounced|reminder_sent)`, `occurred_at`, `meta (jsonb)`
 - `message_templates`: `event_id, name, channel, subject, body` con variables `{nombre}`, `{link}`, `{fecha}`, `{lugar}`, `{fecha_limite}`
@@ -178,7 +178,7 @@ Cada invitado recorre: **Invitado → Enviada → Abierta → Respondió (sí/no
   - Cada invitado tiene un botón que abre `https://wa.me/<telefono_E164_sin_+>?text=<mensaje_url_encoded>` con el mensaje de la plantilla y su link personal ya cargados. El anfitrión solo toca "Enviar" dentro de WhatsApp.
   - Normalizar teléfonos a formato internacional (E.164, por defecto prefijo +595 para Paraguay) y validar en la importación; marcar "teléfono inválido" en el panel.
   - Abrir WhatsApp deja la invitación pendiente. Al regresar, el anfitrión indica si la envió, falló o la deja para más tarde. Solo la confirmación marca **Enviada** (`sent_marked_by = usuario`). Permitir corregir marcas anteriores sin borrar aperturas ni RSVP.
-  - **Modo cola** ("Enviar por WhatsApp"): lista ordenada de pendientes con botón por fila; al volver a la app, el siguiente invitado queda listo. Permitir saltar y marcar como "no se pudo".
+  - **Lista única de envíos**: búsqueda por nombre o teléfono, filtros por envío y respuesta, botón Enviar o Reenviar por fila. Abrir WhatsApp se audita por separado; solo la confirmación posterior marca el envío. La respuesta RSVP es un estado independiente.
   - Alternativa para grupos o sin número: botones "Copiar mensaje" y "Compartir" (Web Share API).
   - No existe confirmación de entrega ni lectura en WhatsApp: el seguimiento real es la **apertura del link** y el RSVP.
 - **Email (opcional)**: solo si el plan gratuito alcanza; envío desde Edge Function, con registro de rebotes por webhook. Si se supera el límite gratuito, degradar a "copiar/enviar manual", nunca activar un plan de pago.
@@ -195,7 +195,7 @@ Como WhatsApp no se puede enviar solo, los recordatorios funcionan como **cola d
 - Opcional y gratuito: resumen diario por email al anfitrión ("hoy te toca recordar a N invitados") y, si el canal email está activo, envío automático de recordatorios por email.
 - Audiencias típicas: pendientes, "quizás", "abrió y no respondió", "nunca abrió".
 - Reglas de seguridad **obligatorias**: máximo de recordatorios por invitado, horas de silencio sugeridas (no mostrar como "toca hoy" fuera de horario razonable), excluir a `opted_out` y a quienes ya respondieron, y mostrar siempre la cantidad de destinatarios antes de empezar la cola.
-- El recordatorio amable manual por WhatsApp se ofrece una sola vez a quien siga pendiente y haya abierto el enlace o tenga un envío confirmado; requiere consentimiento vigente y respeta la baja. El anfitrión confirma el envío después de hacerlo.
+- El recordatorio amable manual por WhatsApp usa un texto editable distinto al inicial. El anfitrión confirma el envío después de hacerlo. La lista excluye del envío a quien pidió la baja o ya respondió.
 - El mensaje incluye una forma sencilla de pedir no recibir más recordatorios (p. ej. un botón en la página de invitación que setea `opted_out`).
 - Idempotencia: un job no puede duplicarse (clave única `rule_id + guest_id + due_at`) y, una vez marcado `sent`, desaparece de la cola.
 
@@ -235,7 +235,7 @@ Texto, audio y fotos; interfaz tipo chat/red social; Realtime; moderación; **mo
 - Un invitado solo lee/edita **su** invitación y RSVP y **sus** publicaciones; nunca ve datos de otros invitados salvo lo que el anfitrión publique (p. ej. muro aprobado).
 - El acceso de invitados es válido solo entre `session_opens_at` y `session_closes_at`, aplicado en BBDD/funciones.
 - Teléfonos, emails y documentos: visibles solo con `guests.contact_read`; nunca en logs ni en el muro.
-- Consentimiento y baja: registrar `contact_consent` y respetar `opted_out` en todos los canales (incluida la cola de wa.me: no listar a quienes pidieron no ser contactados).
+- Baja: `contact_consent` se conserva como dato histórico, pero no se solicita ni bloquea el envío manual; `opted_out` se respeta en todos los canales. La lista puede mostrar a quien pidió la baja para seguimiento, con la acción de envío deshabilitada.
 - Sanitizar texto de usuario (nunca `dangerouslySetInnerHTML`). Validar tamaño/tipo de archivos; comprimir imágenes antes de subir.
 - Rate limiting en RSVP, envíos y subidas.
 - Al cerrar el evento: opción de exportar y borrar datos personales.

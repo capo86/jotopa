@@ -4,10 +4,10 @@ import { flagFileDuplicates, guestDataSchema } from './validation.ts'
 import type { ImportRow } from './validation.ts'
 import type { Guest } from './models.ts'
 
-export const EXCEL_HEADERS = ['Destinatario','Teléfono','Correo','Documento','Grupo o familia','Cupo total','Consentimiento'] as const
-const widths = [32,23,34,22,24,29,24]
-const fieldNames = ['full_name','phone','email','document_id','group_label','party_size','contact_consent'] as const
-type WorkbookField=typeof fieldNames[number]|'companions_allowed'
+export const EXCEL_HEADERS = ['Destinatario','Teléfono','Correo','Documento','Grupo o familia','Cupo total'] as const
+const widths = [32,23,34,22,24,29]
+const fieldNames = ['full_name','phone','email','document_id','group_label','party_size'] as const
+type WorkbookField=typeof fieldNames[number]|'companions_allowed'|'contact_consent'
 const aliases: Record<string, WorkbookField> = {
   nombre: 'full_name', 'nombre completo': 'full_name', telefono: 'phone', correo: 'email', email: 'email', 'correo electronico': 'email', documento: 'document_id', grupo: 'group_label', 'acompanantes permitidos': 'companions_allowed', consentimiento: 'contact_consent',
   destinatario:'full_name','grupo o familia':'group_label',familia:'group_label','cupo total':'party_size',cupo:'party_size',
@@ -99,10 +99,9 @@ function guestWorkbook() {
   const header = sheet.getRow(1)
   header.height = 34
   header.eachCell(cell => { cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF244C40' } }; cell.font = { name: 'Aptos', size: 11, bold: true, color: { argb: 'FFFFFFFF' } }; cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true } })
-  sheet.autoFilter = { from: 'A1', to: 'G1' }
+  sheet.autoFilter = { from: 'A1', to: 'F1' }
   for (let row = 2; row <= 1001; row++) {
     sheet.getCell(`F${row}`).dataValidation = { type: 'whole', operator: 'between', formulae: [1, 21], allowBlank: true, showErrorMessage: true, errorTitle: 'Cantidad inválida', error: 'Ingresá un entero entre 1 y 21, incluyendo al destinatario.' }
-    sheet.getCell(`G${row}`).dataValidation = { type: 'list', formulae: ['"Sí,No"'], allowBlank: true, showErrorMessage: true, error: 'Elegí Sí o No, o dejá la celda vacía.' }
   }
   const guide = workbook.addWorksheet('Instrucciones', { views: [{ showGridLines: false }] })
   guide.columns = [{ width: 31 }, { width: 105 }]
@@ -118,7 +117,6 @@ function guestWorkbook() {
     ['Documento', 'Opcional. Se conserva como texto, en mayúsculas, sin puntos, espacios ni guiones.'],
     ['Grupo', 'Opcional, hasta 80 caracteres. Por ejemplo, Familia o Trabajo.'],
     ['Cupo total', 'Entero entre 1 y 21, incluyendo al destinatario principal. Vacío: uno en un alta; conserva el cupo al actualizar. Las planillas anteriores con Acompañantes permitidos siguen aceptadas y se convierten sumando uno.'],
-    ['Consentimiento', 'Sí, No o vacío. No marques Sí sin autorización. Vacío conserva el valor al actualizar; en un alta empieza en No.'],
     ['Cómo se concilia', 'Se busca coincidencia por correo, teléfono o documento dentro de este evento. Si apuntan a personas diferentes, la fila se rechaza.'],
     ['Celdas vacías', 'Al actualizar se conservan los contactos y el grupo existentes. Para borrarlos, usá Editar invitado en Jotopa.'],
     ['Sin identificadores', 'Si no hay correo, teléfono ni documento, se crea una persona nueva. Volver a importar el archivo como lote nuevo vuelve a crearla.'],
@@ -137,7 +135,7 @@ export async function writeGuestWorkbook(guests: Guest[] = []): Promise<Uint8Arr
   const { workbook, sheet } = guestWorkbook()
   for (const [index, guest] of guests.entries()) {
     const row = sheet.getRow(index + 2)
-    row.values = [guest.full_name, guest.phone ?? '', guest.email ?? '', guest.document_id ?? '', guest.group_label ?? '', guest.party_size, guest.contact_consent ? 'Sí' : 'No']
+    row.values = [guest.full_name, guest.phone ?? '', guest.email ?? '', guest.document_id ?? '', guest.group_label ?? '', guest.party_size]
     row.height = 24
   }
   const bytes = await workbook.xlsx.writeBuffer()

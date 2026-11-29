@@ -16,6 +16,9 @@ export const messagePayloadSchema=z.object({guest_id:z.uuid(),full_name:z.string
 export type MessagePayload=z.infer<typeof messagePayloadSchema>
 export const queueSchema=z.object({available:z.boolean(),total:z.number().int(),rows:z.array(z.object({guest_id:z.uuid(),full_name:z.string(),phone:z.string().nullable(),phone_state:z.enum(['valid','missing','invalid']),queue_state:z.enum(['pending','skipped','failed','done'])}))})
 export type QueueGuest=z.infer<typeof queueSchema>['rows'][number]
+export const recipientsSchema=z.object({available:z.boolean(),total:z.number().int(),rows:z.array(z.object({guest_id:z.uuid(),full_name:z.string(),phone:z.string().nullable(),phone_state:z.enum(['valid','missing','invalid']),party_size:z.number().int(),rsvp_status:z.enum(['pending','yes','no']),opted_out:z.boolean(),sent_at:z.string().nullable(),open_count:z.number().int()}))})
+export type Recipient=z.infer<typeof recipientsSchema>['rows'][number]
+export type RecipientFilter='all'|'not_sent'|'sent'|'unanswered'|'confirmed'
 export const actionSchema=z.object({action:z.string(),request_id:z.uuid(),replayed:z.boolean(),payload:messagePayloadSchema.nullable()})
 export type ManualAction='send'|'shared'|'skip'|'failed'|'retry'|'undo'|'copy_message'|'copy_link'
 export const trackingSchema=z.array(z.object({guest_id:z.uuid(),status:z.enum(['pending','sent','opened','responded']),open_count:z.number().int(),first_opened_at:z.string().nullable(),last_opened_at:z.string().nullable()}))
@@ -25,7 +28,7 @@ export const historySchema=z.object({total:z.number().int(),rows:z.array(z.objec
 export function invitationOperationError(error:unknown):string {
   const message=typeof error==='object' && error && 'message'in error ? error.message : ''
   const messages:Record<string,string>={
-    forbidden:'No tenés permiso para gestionar estas invitaciones.',contact_not_authorized:'Esta persona no autorizó el contacto o solicitó la baja. No se preparó un envío.',
+    forbidden:'No tenés permiso para gestionar estas invitaciones.',contact_not_authorized:'Esta persona pidió no recibir más mensajes.',invitation_already_responded:'Esta persona ya respondió. Actualizá la lista.',
     sending_closed:'El envío requiere un evento Activo, dentro de su período de acceso y con el plazo RSVP abierto.',invalid_template:'Revisá el mensaje: incluí {link} y usá únicamente las variables permitidas.',
     template_limit:'Podés tener hasta 25 plantillas activas por evento.',template_unavailable:'La plantilla ya no está disponible. Actualizá la lista.',guest_unavailable:'No encontramos a esa persona en este evento.',
     invitation_already_engaged:'Ya hay un envío, apertura o respuesta registrada. Actualizá la cola.',invitation_invalid_phone:'El teléfono no es válido para WhatsApp. Usá la opción de copiar o corregí el teléfono en Invitados.',
