@@ -25,7 +25,6 @@ for(const width of [360,1440])test(`unified invitation list at ${width}px`,async
     const anaRow=page.locator('li').filter({hasText:'Ana de prueba'})
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
     await page.getByRole('searchbox',{name:'Buscar por nombre o teléfono'}).fill('Ana')
-    await page.getByRole('button',{name:'Buscar',exact:true}).click()
     await expect(page.getByText('1 persona ·',{exact:false})).toBeVisible()
     await expect(page.getByText('Bruno de prueba',{exact:true})).toHaveCount(0)
     await anaRow.getByRole('button',{name:'Enviar',exact:true}).click()
