@@ -9,10 +9,15 @@ export async function optimizeImage(file:File):Promise<{large:Blob;small:Blob}> 
       const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*factor);canvas.height=Math.round(bitmap.height*factor)
       const context=canvas.getContext('2d');if(!context)throw new Error('invalid_image')
       context.fillStyle='#f5f2e9';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(bitmap,0,0,canvas.width,canvas.height)
+      let fallback:Blob|undefined
+      const target=maximum===720?320_000:800_000
       for(const quality of [.84,.72,.6]){
         const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/webp',quality))
-        if(blob?.type==='image/webp'&&blob.size<=1_000_000)return blob
+        if(blob?.type!=='image/webp'||blob.size>1_000_000)continue
+        fallback=blob
+        if(blob.size<=target)return blob
       }
+      if(fallback)return fallback
       throw new Error('invalid_image')
     }
     const [large,small]=await Promise.all([render(1920),render(720)])

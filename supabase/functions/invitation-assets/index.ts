@@ -38,7 +38,7 @@ Deno.serve(async request=>{
         const assets:Record<string,unknown>[]=[]
         for(const item of data.assets)if(record(item))assets.push(item)
         const paths=assets.flatMap(asset=>[String(asset.large_path),String(asset.small_path)])
-        const signed=paths.length?await sdk(serverKey).storage.from('event-assets').createSignedUrls(paths,60):null
+        const signed=paths.length?await sdk(serverKey).storage.from('event-assets').createSignedUrls(paths,600):null
         if(signed?.error||signed?.data?.some(item=>item.error||!item.signedUrl))return reply({error:'image_unavailable'},503)
         const relative=(path:string)=>{const item=signed?.data?.find(value=>value.path===path);if(!item?.signedUrl)throw new Error('image_unavailable');const parsed=new URL(item.signedUrl);return parsed.pathname+parsed.search}
         return reply({event:data.event,design:data.design,assets:assets.map(asset=>({id:asset.id,alt:asset.alt,width:asset.width,height:asset.height,large:relative(String(asset.large_path)),small:relative(String(asset.small_path))}))})
@@ -48,7 +48,7 @@ Deno.serve(async request=>{
         const {data,error}=await sdk(publicKey).rpc('invitation_asset_manifest',{p_token:body.token})
         if(error||!record(data)||data.ok!==true)return reply({error:record(data)&&data.code==='rate_limited'?'rate_limited':'invitation_unavailable'},record(data)&&data.code==='rate_limited'?429:403)
         const closing=Date.parse(String(data.closes_at))
-        const seconds=Math.min(60,Math.floor((closing-Date.now())/1000)-2)
+        const seconds=Math.min(600,Math.floor((closing-Date.now())/1000)-2)
         if(seconds<1||!Array.isArray(data.assets))return reply({error:'invitation_unavailable'},403)
         const assets:Record<string,unknown>[]=[]
         for(const item of data.assets){if(record(item))assets.push(item)}
@@ -95,7 +95,7 @@ Deno.serve(async request=>{
     if(reservation.error)return reply({error:['upload_limit','asset_limit','invalid_asset'].includes(reservation.error.message)?reservation.error.message:'forbidden'},403)
     const id=reservation.data,base=`${eventId}/${id}`,storage=sdk(serverKey)
     try{
-      const results=await Promise.all([storage.storage.from('event-assets').upload(`${base}/large.webp`,largeBytes,{contentType:'image/webp',upsert:false,cacheControl:'60'}),storage.storage.from('event-assets').upload(`${base}/small.webp`,smallBytes,{contentType:'image/webp',upsert:false,cacheControl:'60'})])
+      const results=await Promise.all([storage.storage.from('event-assets').upload(`${base}/large.webp`,largeBytes,{contentType:'image/webp',upsert:false,cacheControl:'31536000'}),storage.storage.from('event-assets').upload(`${base}/small.webp`,smallBytes,{contentType:'image/webp',upsert:false,cacheControl:'31536000'})])
       if(results.some(result=>result.error))throw new Error('image_unavailable')
       const complete=await storage.rpc('complete_invitation_asset',{p_asset_id:id,p_width:dimensions.width,p_height:dimensions.height,p_bytes:large.size+small.size})
       if(complete.error)throw new Error('image_unavailable')
