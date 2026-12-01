@@ -289,3 +289,9 @@ Texto, audio y fotos; interfaz tipo chat/red social; Realtime; moderación; **mo
 - Cola de wa.me probada (teléfonos E.164, mensaje bien codificado, marcado/deshacer, idempotencia y límites).
 - Estados de carga, vacío y error contemplados; textos en español.
 - `.env.example` y este archivo actualizados si cambió algo relevante.
+
+## 16. Identidad visual
+
+- La marca de la app usa amarillo `#f4c83f` y negro `#171913`. El ícono es una abstracción de dos formas que se encuentran, con la superior más grande y una silueta que sugiere Paraguay.
+- Los íconos instalables deben tener fondo completo, sin esquinas blancas incrustadas. Mantener `favicon.svg`, PNG y `manifest.webmanifest` sincronizados.
+- La paleta configurable de cada invitación conserva sus propios colores. Al pie de la app y las invitaciones se muestra, en tamaño discreto, «desarrollado por sinergetica.org».

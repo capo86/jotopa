@@ -7,6 +7,8 @@
 /* A typographic event identity, using the same three visual families as the
    invitations. Only predefined values are accepted; no arbitrary CSS or URLs. */
 .wp-shell{--wp-header:#294a39;--wp-paper:#f5f0e5;--wp-soft:#e2e6d9;--wp-ink:#243c31;--wp-display:InvitationCormorant,Georgia,serif}
+.wp-signature .wp-credit{display:block;margin-top:14px;font-size:8px;line-height:1.4;color:inherit;opacity:.65}.wp-signature .wp-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.we-credit{display:block;margin-top:28px;font-size:9px;line-height:1.6;opacity:.6}.we-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .wp-theme-rose{--wp-header:#603842;--wp-paper:#fbf2ef;--wp-soft:#ecd9d5;--wp-ink:#4c3038}
 .wp-theme-night{--wp-header:#252e46;--wp-paper:#fbf5e8;--wp-soft:#e9d7b1;--wp-ink:#28324a}
 .wp-shell[data-font=modern]{--wp-display:InvitationManrope,'Segoe UI',sans-serif}

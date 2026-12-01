@@ -1,2 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="15" fill="#244c40"/><g fill="#f6f5ef"><circle cx="19" cy="19" r="8"/><circle cx="29" cy="29" r="8"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jotopa">
+  <rect width="512" height="512" fill="#f4c83f"/>
+  <path d="M225 88c70-8 137 39 145 105 7 54-24 93-66 119-22 14-35 30-44 52-16-23-31-39-57-50-48-20-76-58-74-107 2-62 43-112 96-119Z" fill="#171913"/>
+  <circle cx="340" cy="350" r="80" fill="#171913"/>
+</svg>
 

@@ -27,9 +27,9 @@
   .form-input[aria-invalid="true"] { border-color: var(--color-clay); }
   .nav-link { display: flex; flex: 1; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .8rem .5rem; font-size: .75rem; color: var(--color-muted); transition: background 150ms, color 150ms; }
   .nav-link:hover { background: #eeeee4; color: var(--color-forest); }
-  .nav-link-active { background: #e8ecdf; color: var(--color-forest); font-weight: 600; }
-  .button-primary { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .85rem; border-radius: .5rem; background: var(--color-forest); padding: .8rem 1.2rem; color: var(--color-paper); font-size: .8rem; font-weight: 500; transition: background 150ms, transform 150ms; }
-  .button-primary:hover { background: #173c30; transform: translateY(-1px); }
+  .nav-link-active { background: #f5e4a3; color: #171913; font-weight: 600; }
+  .button-primary { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .85rem; border-radius: .5rem; background: #171913; padding: .8rem 1.2rem; color: #f4c83f; font-size: .8rem; font-weight: 600; transition: background 150ms, transform 150ms; }
+  .button-primary:hover { background: #34372b; transform: translateY(-1px); }
   .eyebrow { color: var(--color-muted); font-size: .65rem; font-weight: 600; letter-spacing: .16em; }
   .step-number { font-family: var(--font-display); color: var(--color-clay); font-size: 1.6rem; font-style: italic; }
   .setting-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.3rem; font-size: .85rem; }
@@ -37,10 +37,6 @@
   .setting-row dd { color: var(--color-forest); }
 }
 
-.brand-mark { position: relative; display: inline-block; width: 29px; height: 32px; }
-.brand-mark span { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--color-forest); }
-.brand-mark span:first-child { left: 0; top: 0; }
-.brand-mark span:last-child { right: 0; bottom: 0; opacity: .65; }
 .gathering-print { position: relative; display: flex; min-height: 350px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #d9dcc7; border-radius: 50% 50% 8px 8px / 42% 42% 8px 8px; background-color: #e8ecd9; background-image: radial-gradient(#adb69555 .6px, transparent .6px); background-size: 5px 5px; color: var(--color-forest); text-align: center; animation-delay: 100ms; }
 .print-edition { margin-top: 22px; font-size: .55rem; letter-spacing: .15em; }
 .print-caption { margin-block: 25px 22px; font-size: .5rem; letter-spacing: .2em; }

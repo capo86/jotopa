@@ -6,6 +6,7 @@ import {PartyDetails} from './PartyDetails'
 import {RsvpPanel} from './RsvpPanel'
 import {PublishedInvitation} from './PublishedInvitation'
 import {Brand} from '../../../components/ui/Brand'
+import {DeveloperCredit} from '../../../components/ui/DeveloperCredit'
 import {publicAssetImages} from '../../invitation-design/presentation'
 
 const GuestWall=lazy(()=>import('../../wall/guest').then(module=>({default:module.GuestWall})))
@@ -38,5 +39,5 @@ export function InvitationContent({token,visitId}:{token:string;visitId:string})
   return <div className="min-h-screen px-4 py-7 sm:py-10"><a href="#legacy-rsvp" className="fixed bottom-4 left-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full border border-forest bg-forest px-5 text-xs font-semibold text-paper shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest" aria-label="Ir a confirmar asistencia"><span aria-hidden="true">✉</span>Confirmar asistencia</a><div className="mx-auto mb-7 flex max-w-2xl justify-center"><Brand /></div><article className="mx-auto max-w-2xl overflow-hidden rounded-t-[3rem] rounded-b-2xl border border-line bg-paper shadow-sm sm:rounded-t-[5rem]">
     <header className="invitation-cover px-6 pt-12 pb-10 text-center sm:px-12 sm:pt-16"><p className="eyebrow">HAY ENCUENTROS QUE MERECEN COMPARTIRSE</p><div aria-hidden="true" className="mx-auto my-8 flex w-fit -space-x-3"><span className="h-16 w-10 -rotate-12 rounded-t-full bg-clay/80" /><span className="h-16 w-10 rotate-12 rounded-t-full bg-forest/65" /></div><p className="text-sm text-forest">{guest.full_name}, te invitamos a</p><h1 className="mt-4 break-words font-display text-4xl leading-tight tracking-tight text-forest sm:text-6xl">{event.title}</h1><p className="mx-auto mt-6 max-w-md text-sm leading-7 text-forest">{date(event.starts_at)}</p></header>
     <PartyDetails invitation={data} />{wall}<div id="legacy-rsvp" className="scroll-mt-6 px-6 py-8 sm:px-12 sm:py-10">{rsvp}</div><div className="px-6 pb-8 sm:px-12">{privacy}</div>
-    </article><footer className="mx-auto mt-7 max-w-2xl text-center text-xs text-muted">Jotopa · Nos encontramos.</footer></div>
+    </article><footer className="mx-auto mt-7 max-w-2xl text-center text-xs text-muted">Jotopa · Nos encontramos.<DeveloperCredit className="mt-3 block text-[10px]" /></footer></div>
 }

@@ -3,6 +3,7 @@ import { Brand } from '../../components/ui/Brand'
 import { Icon } from '../../components/ui/Icon'
 import { AccountMenu } from '../../features/auth'
 import { InstallPrompt } from '../../components/ui/InstallPrompt'
+import { DeveloperCredit } from '../../components/ui/DeveloperCredit'
 
 const navigation = [
   { to: '/', label: 'Inicio', icon: 'home' },
@@ -14,7 +15,7 @@ export function AppLayout() {
   const { state } = useNavigation()
   const { pathname } = useLocation()
 
-  if (pathname === '/iniciar-sesion') return <><InstallPrompt /><main className="flex min-h-screen items-center justify-center bg-canvas px-5 py-12"><Outlet /></main></>
+  if (pathname === '/iniciar-sesion') return <div className="flex min-h-screen flex-col bg-canvas"><InstallPrompt /><main className="flex flex-1 items-center justify-center px-5 py-12"><Outlet /></main><footer className="px-5 pb-6 text-center text-[10px] text-muted"><DeveloperCredit /></footer></div>
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[230px_minmax(0,1fr)]">
@@ -46,7 +47,7 @@ export function AppLayout() {
           <Outlet />
         </main>
         <footer className="mx-6 mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-line py-6 text-xs text-muted sm:mx-10 xl:mx-14">
-          <span>Menos vueltas. Más encuentros.</span><span>Desde Paraguay, para compartir.</span>
+          <span>Menos vueltas. Más encuentros.</span><DeveloperCredit className="text-[10px]" />
         </footer>
       </div>
     </div>

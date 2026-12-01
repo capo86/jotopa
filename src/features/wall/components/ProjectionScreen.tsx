@@ -10,6 +10,7 @@ import {LiveWallPost} from './LiveWallPost'
 import {ParticipationQr} from './ParticipationQr'
 import {ProjectionToolbar} from './ProjectionToolbar'
 import {shareWallScreen} from '../share'
+import {DeveloperCredit} from '../../../components/ui/DeveloperCredit'
 import '../wall.css'
 import '../projection.css'
 
@@ -52,7 +53,7 @@ export function ProjectionScreen({slug,credential,initialQr,initialOptions}:{slu
         </div>
         {!presentation?<ProjectionToolbar auto={auto} speed={speed} showQr={showQr} audioPlaying={audioPlaying} options={options} onOptions={setOptions} onAuto={()=>setAuto(value=>!value)} onSpeed={setSpeed} onLatest={()=>{setAuto(false);viewport.current?.scrollTo({top:viewport.current.scrollHeight,behavior:'instant'})}} onFullscreen={()=>{void fullscreen()}} onQr={()=>setShowQr(value=>!value)} onPresent={()=>setPresentation(true)} onShare={()=>{void shareScreen()}} onAudio={()=>{void activateAudio()}} onStopAudio={stopAudio} />:null}
       </section>
-      <aside className="wp-side"><div><p className="wp-kicker">EL ENCUENTRO ES CON VOS</p><p className="wp-event-title" aria-hidden="true">{event.title}</p><p className="wp-date">{date}</p></div>{showQr?<ParticipationQr url={participation} />:<div className="wp-side-ornament" aria-hidden="true">✳</div>}<div className="wp-signature"><span>jotopa<i>.</i></span><p>Las palabras también abrazan.</p></div></aside>
+      <aside className="wp-side"><div><p className="wp-kicker">EL ENCUENTRO ES CON VOS</p><p className="wp-event-title" aria-hidden="true">{event.title}</p><p className="wp-date">{date}</p></div>{showQr?<ParticipationQr url={participation} />:<div className="wp-side-ornament" aria-hidden="true">✳</div>}<div className="wp-signature"><span>jotopa<i>.</i></span><p>Las palabras también abrazan.</p><DeveloperCredit className="wp-credit" /></div></aside>
     </div>
     {presentation?<button type="button" className="wp-operator-toggle" onClick={()=>setPresentation(false)} aria-label="Mostrar controles de pantalla">Controles <span aria-hidden="true">· M</span></button>:null}
     <p className={'wp-screen-note'+(presentation?' wp-presentation-note':'')} role="status">{motion}{fullscreenError?' El navegador no permitió pantalla completa.':null}{!online?' Sin conexión. Los recuerdos cargados permanecen visibles hasta revalidar el acceso.':query.isError?' Se interrumpió la conexión; estamos intentando actualizar.':null}{audioHint?' '+audioHint:null}{shareNotice?' '+shareNotice:null}</p>
